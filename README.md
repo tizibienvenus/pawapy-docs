@@ -143,68 +143,47 @@ Dans `swagger-embed.html`, le fichier `pawaPay-openapi-detailed.json` est actuel
 La spécification OpenAPI contient 27 opérations.
 
 ```mermaid
-mindmap
-  root(("pawaPay Merchant API V2"))
-    Dépôts
-      POST_INIT
-        "/v2/deposits"
-      GET_STATUS
-        "/v2/deposits/{depositId}"
-      POST_CALLBACK
-        "/v2/deposits/resend-callback/{depositId}"
-    Checkouts
-      POST_INIT
-        "/v2/checkouts"
-      GET_STATUS
-        "/v2/checkouts/{checkoutId}"
-      POST_EXPIRE
-        "/v2/checkouts/{checkoutId}/expire"
-    Payouts
-      POST_INIT
-        "/v2/payouts"
-      POST_BULK
-        "/v2/payouts/bulk"
-      GET_STATUS
-        "/v2/payouts/{payoutId}"
-      POST_CALLBACK
-        "/v2/payouts/resend-callback/{payoutId}"
-      POST_CANCEL
-        "/v2/payouts/fail-enqueued/{payoutId}"
-    Remises
-      POST_INIT
-        "/v2/remittances"
-      POST_BULK
-        "/v2/remittances/bulk"
-      GET_STATUS
-        "/v2/remittances/{remittanceId}"
-      POST_CALLBACK
-        "/v2/remittances/resend-callback/{remittanceId}"
-      POST_CANCEL
-        "/v2/remittances/fail-enqueued/{remittanceId}"
-    Remboursements
-      POST_INIT
-        "/v2/refunds"
-      GET_STATUS
-        "/v2/refunds/{refundId}"
-      POST_CALLBACK
-        "/v2/refunds/resend-callback/{refundId}"
-    Comptes et configuration
-      POST_PAYMENT_PAGE
-        "/v2/paymentpage"
-      GET_WALLET
-        "/v2/wallet-balances"
-      POST_STATEMENT
-        "/v2/statements"
-      GET_STATEMENT
-        "/v2/statements/{statementId}"
-      GET_AVAILABILITY
-        "/v2/availability"
-      GET_CONFIG
-        "/v2/active-conf"
-      POST_PREDICT
-        "/v2/predict-provider"
-      GET_PUBLIC_KEY
-        "/v2/public-key/http"
+flowchart TB
+    API(["pawaPay Merchant API V2"])
+
+    API --> Deposits["Dépôts"]
+    Deposits --> DepositCreate["POST /v2/deposits<br/>Initier un dépôt"]
+    Deposits --> DepositStatus["GET /v2/deposits/{depositId}<br/>Consulter un dépôt"]
+    Deposits --> DepositCallback["POST /v2/deposits/resend-callback/{depositId}<br/>Renvoyer un callback"]
+
+    API --> Checkouts["Checkouts"]
+    Checkouts --> CheckoutCreate["POST /v2/checkouts<br/>Initier un checkout"]
+    Checkouts --> CheckoutStatus["GET /v2/checkouts/{checkoutId}<br/>Consulter un checkout"]
+    Checkouts --> CheckoutExpire["POST /v2/checkouts/{checkoutId}/expire<br/>Expirer un checkout"]
+
+    API --> Payouts["Payouts"]
+    Payouts --> PayoutCreate["POST /v2/payouts<br/>Initier un payout"]
+    Payouts --> PayoutBulk["POST /v2/payouts/bulk<br/>Payouts en masse"]
+    Payouts --> PayoutStatus["GET /v2/payouts/{payoutId}<br/>Consulter un payout"]
+    Payouts --> PayoutCallback["POST /v2/payouts/resend-callback/{payoutId}<br/>Renvoyer un callback"]
+    Payouts --> PayoutCancel["POST /v2/payouts/fail-enqueued/{payoutId}<br/>Annuler un payout"]
+
+    API --> Remittances["Remises"]
+    Remittances --> RemittanceCreate["POST /v2/remittances<br/>Initier une remise"]
+    Remittances --> RemittanceBulk["POST /v2/remittances/bulk<br/>Remises en masse"]
+    Remittances --> RemittanceStatus["GET /v2/remittances/{remittanceId}<br/>Consulter une remise"]
+    Remittances --> RemittanceCallback["POST /v2/remittances/resend-callback/{remittanceId}<br/>Renvoyer un callback"]
+    Remittances --> RemittanceCancel["POST /v2/remittances/fail-enqueued/{remittanceId}<br/>Annuler une remise"]
+
+    API --> Refunds["Remboursements"]
+    Refunds --> RefundCreate["POST /v2/refunds<br/>Initier un remboursement"]
+    Refunds --> RefundStatus["GET /v2/refunds/{refundId}<br/>Consulter un remboursement"]
+    Refunds --> RefundCallback["POST /v2/refunds/resend-callback/{refundId}<br/>Renvoyer un callback"]
+
+    API --> Utility["Paiement et configuration"]
+    Utility --> PaymentPage["POST /v2/paymentpage<br/>Paiement par page"]
+    Utility --> Wallet["GET /v2/wallet-balances<br/>Soldes des portefeuilles"]
+    Utility --> StatementCreate["POST /v2/statements<br/>Initier un relevé"]
+    Utility --> StatementStatus["GET /v2/statements/{statementId}<br/>Consulter un relevé"]
+    Utility --> Availability["GET /v2/availability<br/>Disponibilité"]
+    Utility --> ActiveConfig["GET /v2/active-conf<br/>Configuration active"]
+    Utility --> Predict["POST /v2/predict-provider<br/>Prédire un fournisseur"]
+    Utility --> PublicKey["GET /v2/public-key/http<br/>Clés publiques"]
 ```
 
 ### Détail des opérations
