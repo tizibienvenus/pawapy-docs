@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8" />
+  <title>API Docs – Swagger UI</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+  <!-- Swagger CSS -->
+  <!--
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/swagger-ui.css" />
+    <link rel="icon" type="image/png" href="https://cdn.jsdelivr.net/npm/swagger-ui-dist@5/favicon-32x32.png">
+  -->
+  <!-- Swagger CSS Local -->
+
+    <link rel="stylesheet" href="./swagger-ui.css" />
+    <link rel="icon" type="image/png" href="./favicon-32x32.png">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+    }
+
+    #swagger-ui {
+      height: 100vh;
+    }
+  </style>
+</head>
+<body>
+  <div id="swagger-ui"></div>
+
+  <script src="./swagger-ui-bundle.js"></script>
+  <script src="./swagger-ui-standalone-preset.js"></script> 
+  <script>
+    window.ui = SwaggerUIBundle({
+    url: "./pawaPay-openapi-detailed.json",
+    dom_id: "#swagger-ui",
+    deepLinking: true,
+    displayOperationId: false,
+    displayRequestDuration: true,
+    filter: true,
+    //docExpansion: "none",
+    defaultModelsExpandDepth: 3,
+    defaultModelExpandDepth: 5,
+    defaultModelRendering: "example",
+    showExtensions: false,
+    showCommonExtensions: false,
+    persistAuthorization: true,
+    validatorUrl: null,
+    
+    tryItOutEnabled: true,
+
+    supportedSubmitMethods: [
+        "get",
+        "post",
+        "put",
+        "patch",
+        "delete",
+        "options",
+    ],
+
+    syntaxHighlight: {
+        activated: true,
+        theme: "monokai"
+    },
+    
+    requestInterceptor: (request) => {
+        console.log("Swagger request:", request.url);
+        return request;
+    },
+
+    presets: [
+        SwaggerUIBundle.presets.apis,
+        SwaggerUIStandalonePreset
+    ],
+
+    layout: "StandaloneLayout"
+});
+    
+    // Code pour changer le logo après le rendu
+const observer = new MutationObserver(function() {
+  const img = document.querySelector('.topbar-wrapper img');
+  if (img) {
+    img.src = "https://www.investiraucameroun.com/images/news/0601-21531-telecoms-camtel-adopte-un-budget-de-326-milliards-fcfa-pour-l-annee-2025_L.jpg";
+    img.alt = "Camergo Logo";
+    observer.disconnect();
+  }
+});
+observer.observe(document, {childList: true, subtree: true});
+  </script>
+</body>
+</html>
