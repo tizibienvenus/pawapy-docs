@@ -33,60 +33,50 @@
   <script src="./swagger-ui-standalone-preset.js"></script> 
   <script>
     window.ui = SwaggerUIBundle({
-    url: "./pawaPay-openapi-detailed.json",
-    dom_id: "#swagger-ui",
-    deepLinking: true,
-    displayOperationId: false,
-    displayRequestDuration: true,
-    filter: true,
-    //docExpansion: "none",
-    defaultModelsExpandDepth: 3,
-    defaultModelExpandDepth: 5,
-    defaultModelRendering: "example",
-    showExtensions: false,
-    showCommonExtensions: false,
-    persistAuthorization: true,
-    validatorUrl: null,
-    
-    tryItOutEnabled: true,
+      url: "./pawaPay-openapi-detailed.json",
+      dom_id: "#swagger-ui",
+      deepLinking: true,
+      displayOperationId: false,
+      displayRequestDuration: true,
+      filter: true,
+      //docExpansion: "none",
+      defaultModelsExpandDepth: 3,
+      defaultModelExpandDepth: 5,
+      defaultModelRendering: "example",
+      showExtensions: false,
+      showCommonExtensions: false,
+      persistAuthorization: true,
+      validatorUrl: null,
+      
+      tryItOutEnabled: true,
 
-    supportedSubmitMethods: [
+      supportedSubmitMethods: [
         "get",
         "post",
         "put",
         "patch",
         "delete",
         "options",
-    ],
+      ],
 
-    syntaxHighlight: {
+      syntaxHighlight: {
         activated: true,
         theme: "monokai"
-    },
-    
-    requestInterceptor: (request) => {
+      },
+      
+      requestInterceptor: (request) => {
         console.log("Swagger request:", request.url);
         return request;
-    },
+      },
 
-    presets: [
+      presets: [
         SwaggerUIBundle.presets.apis,
         SwaggerUIStandalonePreset
-    ],
+      ],
 
-    layout: "StandaloneLayout"
-});
+      layout: "StandaloneLayout"
+    });
     
-    // Code pour changer le logo après le rendu
-const observer = new MutationObserver(function() {
-  const img = document.querySelector('.topbar-wrapper img');
-  if (img) {
-    img.src = "https://www.investiraucameroun.com/images/news/0601-21531-telecoms-camtel-adopte-un-budget-de-326-milliards-fcfa-pour-l-annee-2025_L.jpg";
-    img.alt = "Camergo Logo";
-    observer.disconnect();
-  }
-});
-observer.observe(document, {childList: true, subtree: true});
   </script>
 </body>
 </html>
